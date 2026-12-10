@@ -68,6 +68,17 @@ jobs:
             - name: Test
               run: php artisan test
 
+            # What octane:start would download, fetched with the workflow's token:
+            # GitHub's API limits anonymous requests from shared runners.
+            - name: Download FrankenPHP
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh release download --repo php/frankenphp --pattern 'frankenphp-linux-x86_64-gnu' --output frankenphp
+                  chmod +x frankenphp
+                  ./frankenphp version
+                  ./frankenphp php-cli -r 'echo "PHP ", PHP_VERSION, PHP_EOL;'
+
             - name: Serve the blog with Octane and FrankenPHP
               run: |
                   php artisan migrate --seed --force
