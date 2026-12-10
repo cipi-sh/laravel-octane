@@ -9,6 +9,7 @@
 version: 1
 
 app:
+  php: "8.6"                 # the PHP of the app: Octane's FrankenPHP, the CLI, cron and workers
   limits:
     octane_workers: 2          # FrankenPHP workers kept in memory (1-16)
   ini:
